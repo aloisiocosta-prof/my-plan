@@ -10,7 +10,10 @@ test('salva e recupera o título de uma demanda', (t) => {
 
   const tarefas = listarTarefas(db);
   assert.equal(tarefas.length, 1);
-  assert.equal(tarefas[0].titulo, 'Preparar aula de Projeto Integrador');
+  
+  const [tarefa] = tarefas;
+  assert.ok(tarefa);
+  assert.equal(tarefa['titulo'], 'Preparar aula de Projeto Integrador');
 });
 
 test('recusa título em branco e mantém o banco vazio', (t) => {
